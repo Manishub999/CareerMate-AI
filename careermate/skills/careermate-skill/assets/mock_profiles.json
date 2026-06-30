@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Aarav Sharma",
+    "target_role": "Data Analyst",
+    "skills": ["Python", "SQL", "Excel", "Tableau"],
+    "experience": "Interned at ABC Analytics for 3 months, built a sales dashboard in Tableau.",
+    "projects": ["House price prediction model using Python, Pandas, and Scikit-Learn."]
+  },
+  {
+    "name": "Sneha Patel",
+    "target_role": "Software Developer",
+    "skills": ["C++", "Java", "DSA", "HTML/CSS"],
+    "experience": "No industry experience, academic projects only.",
+    "projects": [
+      "Library management system in Java utilizing MySQL database.",
+      "Personal portfolio website using HTML, CSS, and basic JavaScript."
+    ]
+  },
+  {
+    "name": "Rohan Gupta",
+    "target_role": "Java Developer",
+    "skills": ["Java", "Spring Boot", "OOPs", "Hibernate", "SQL"],
+    "experience": "Java Development intern at XYZ Software, built REST API endpoints.",
+    "projects": ["Employee management system using Spring Boot, Hibernate, and MySQL."]
+  },
+  {
+    "name": "Ananya Sen",
+    "target_role": "Python Developer",
+    "skills": ["Python", "FastAPI", "SQL", "Git", "OOPs"],
+    "experience": "No corporate internship, active open-source contributor.",
+    "projects": ["Automated web scraper using BeautifulSoup and REST API backend built in FastAPI."]
+  },
+  {
+    "name": "Karan Malhotra",
+    "target_role": "Full Stack Developer",
+    "skills": ["JavaScript", "HTML", "CSS", "React.js", "Node.js", "Express", "MongoDB"],
+    "experience": "Freelanced for a local business, developed a full-stack e-commerce storefront.",
+    "projects": ["MERN stack chat application with real-time WebSockets integration."]
+  },
+  {
+    "name": "Pooja Hegde",
+    "target_role": "QA/Test Engineer",
+    "skills": ["Java", "Manual Testing", "Selenium", "Postman", "SQL"],
+    "experience": "Software testing intern at TestingCorp, wrote manual test cases and automated 25 test flows.",
+    "projects": ["Automation test suite for an e-commerce website using Selenium WebDriver and TestNG."]
+  },
+  {
+    "name": "Vikram Rathore",
+    "target_role": "IT Support Engineer",
+    "skills": ["Networking", "Linux CLI", "Troubleshooting", "Windows Server", "DNS/DHCP"],
+    "experience": "College lab assistant, resolved networking, hardware, and OS installation issues.",
+    "projects": ["Set up local network firewall and configured Active Directory domain controller on Windows Server 2022."]
+  }
+]
