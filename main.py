@@ -1,6 +1,7 @@
 import asyncio
 import os
 import sys
+import traceback
 from dotenv import load_dotenv
 
 # Load API keys from .env
@@ -25,7 +26,7 @@ except ImportError as e:
 
 def print_banner():
     """Prints the styled ASCII banner with color framing."""
-    banner = """\033[94m
+    banner = r"""\033[94m
 =======================================================================
    ____                      __  ___      _        
   / ___|__ _ _ __ ___  ___ _ _ \/  | |__ _| |_ ___ 
@@ -117,8 +118,13 @@ async def run_chatbot():
         except KeyboardInterrupt:
             print("\n\033[94mSession ended. Goodbye!\033[0m")
             break
-        except Exception as e:
-            print(f"\n\033[91mAn error occurred during execution: {e}\033[0m")
+
+        except Exception:
+            print("\n" + "=" * 80)
+            print("FULL ERROR TRACEBACK")
+            print("=" * 80)
+            traceback.print_exc()
+            print("=" * 80)
 
 if __name__ == "__main__":
     try:
