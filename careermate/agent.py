@@ -7,11 +7,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Import ADK core components
+# pyrefly: ignore [missing-import]
 from google.adk.agents.llm_agent import Agent
+# pyrefly: ignore [missing-import]
 from google.adk.apps import App
+# pyrefly: ignore [missing-import]
 from google.adk.skills import load_skill_from_dir
+# pyrefly: ignore [missing-import]
 from google.adk.tools import skill_toolset
+# pyrefly: ignore [missing-import]
 from google.adk.tools.mcp_tool import McpToolset
+# pyrefly: ignore [missing-import]
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
 from mcp import StdioServerParameters
 
@@ -50,11 +56,17 @@ project_root = str(pathlib.Path(__file__).parent.parent.resolve())
 subprocess_env = os.environ.copy()
 subprocess_env["PYTHONPATH"] = project_root
 
+
+print("Creating MCP Toolset...")
+
 mcp_toolset = McpToolset(
     connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
             command=sys.executable,
             args=[
+                "-u",
+                "-X",
+                "dev",
                 "-m",
                 "careermate.mcp.placement_mcp"
             ],
@@ -62,6 +74,8 @@ mcp_toolset = McpToolset(
         )
     )
 )
+
+print("MCP Toolset created.")
 
 # 4. Declare the root_agent incorporating the toolsets
 root_agent = Agent(

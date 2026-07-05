@@ -1,9 +1,10 @@
 import asyncio
 import os
 import sys
-import traceback
 from dotenv import load_dotenv
+import warnings
 
+warnings.filterwarnings("ignore", category=UserWarning)
 # Load API keys from .env
 load_dotenv()
 
@@ -17,6 +18,7 @@ if not os.environ.get("GOOGLE_API_KEY"):
 
 # Import ADK elements
 try:
+    # pyrefly: ignore [missing-import]
     from google.adk.runners import InMemoryRunner
     from careermate.agent import app
 except ImportError as e:
@@ -25,19 +27,11 @@ except ImportError as e:
     sys.exit(1)
 
 def print_banner():
-    """Prints the styled ASCII banner with color framing."""
-    banner = r"""\033[94m
-=======================================================================
-   ____                      __  ___      _        
-  / ___|__ _ _ __ ___  ___ _ _ \/  | |__ _| |_ ___ 
- | |   / _` | '__/ _ \/ _ \ '__/| | '_ \ _` | __/ _ \\
- | |__| (_| | | |  __/  __/ |  |  | | | (_| | |_  __/
-  \____\__,_|_|  \___|\___|_|  |_|_|_| \__,_|\__\___|
-                                                   
-      AI CareerMate - Premium Placement Prep Assistant
-=======================================================================
-\033[0m"""
-    print(banner)
+    print("=" * 71)
+    print("                     AI CareerMate")
+    print("          Premium Placement Prep Assistant")
+    print("=" * 71)
+
 
 async def display_loader(stop_event: asyncio.Event):
     """Prints a clean, spinning progress loader until the event is set."""
@@ -119,12 +113,10 @@ async def run_chatbot():
             print("\n\033[94mSession ended. Goodbye!\033[0m")
             break
 
-        except Exception:
-            print("\n" + "=" * 80)
-            print("FULL ERROR TRACEBACK")
-            print("=" * 80)
-            traceback.print_exc()
-            print("=" * 80)
+
+        except Exception as e:
+            print(f"\nError: {e}")
+            print("Please check your Gemini API key, quota, or internet connection.")
 
 if __name__ == "__main__":
     try:
